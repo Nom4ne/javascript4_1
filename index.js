@@ -61,6 +61,7 @@ app.get("/math/power/:base/:exponent", (req, res) => {
     result: result,
   });
 });
+
 app.get("/math/isprime/:n", (req, res) => {
   const n = parseInt(req.params.n);
 
@@ -80,6 +81,32 @@ app.get("/math/isprime/:n", (req, res) => {
   res.json({
     number: n,
     isPrime: isPrime(n),
+  });
+});
+
+app.get("/math/gcdlcm/:a/:b", (req, res) => {
+  const a = parseInt(req.params.a);
+  const b = parseInt(req.params.b);
+
+  if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) {
+    return res.status(400).json({ error: "Invalid input" });
+  }
+
+  function gcd(x, y) {
+    while (y !== 0) {
+      const temp = y;
+      y = x % y;
+      x = temp;
+    }
+    return x;
+  }
+
+  const nwd = gcd(a, b);
+  const nww = (a * b) / nwd;
+
+  res.json({
+    gcd: nwd,
+    lcm: nww,
   });
 });
 
