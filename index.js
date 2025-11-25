@@ -39,6 +39,29 @@ app.get("/math/rectangle/:width/:height", (req, res) => {
   });
 });
 
+app.get("/math/power/:base/:exponent", (req, res) => {
+  const base = parseFloat(req.params.base);
+  const exponent = parseFloat(req.params.exponent);
+
+  if (isNaN(base) || isNaN(exponent)) {
+    return res.status(400).json({ error: "Invalid input" });
+  }
+
+  const result = Math.pow(base, exponent);
+
+  if (req.query.root === "true") {
+    const rootValue = Math.sqrt(base);
+    return res.json({
+      result: result,
+      root: rootValue,
+    });
+  }
+
+  res.json({
+    result: result,
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
