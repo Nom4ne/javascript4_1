@@ -110,6 +110,37 @@ app.get("/math/gcdlcm/:a/:b", (req, res) => {
   });
 });
 
+app.get("/math/average", (req, res) => {
+  const numsParam = req.query.nums;
+
+  if (!numsParam) {
+    return res.status(400).json({ error: "Invalid input" });
+  }
+
+  const nums = numsParam.split(",").map(Number);
+
+  if (nums.some(isNaN) || nums.length === 0) {
+    return res.status(400).json({ error: "Invalid input" });
+  }
+
+  const arithmetic = (
+    nums.reduce((sum, n) => sum + n, 0) / nums.length
+  ).toFixed(2);
+
+  const product = nums.reduce((p, n) => p * n, 1);
+  const geometric = Math.pow(product, 1 / nums.length).toFixed(2);
+
+  const harmonic = (
+    nums.length / nums.reduce((sum, n) => sum + 1 / n, 0)
+  ).toFixed(2);
+
+  res.json({
+    arithmetic: arithmetic,
+    geometric: geometric,
+    harmonic: harmonic,
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
