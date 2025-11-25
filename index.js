@@ -61,6 +61,27 @@ app.get("/math/power/:base/:exponent", (req, res) => {
     result: result,
   });
 });
+app.get("/math/isprime/:n", (req, res) => {
+  const n = parseInt(req.params.n);
+
+  if (isNaN(n) || n < 1) {
+    return res.status(400).json({ error: "Invalid input" });
+  }
+
+  function isPrime(n) {
+    if (n <= 1) return false;
+
+    for (let i = 2; i <= Math.sqrt(n); i++) {
+      if (n % i === 0) return false;
+    }
+    return true;
+  }
+
+  res.json({
+    number: n,
+    isPrime: isPrime(n),
+  });
+});
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
